@@ -1,0 +1,5 @@
+interface:
+  display_name: "Refine Failing Harness"
+  short_description: "Executes diff-scoped surgical fixes on failing contract tests or security audit findings (max 3 retries)."
+policy:
+  allow_implicit_invocation: true

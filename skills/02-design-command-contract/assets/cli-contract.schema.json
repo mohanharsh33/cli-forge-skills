@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mohanharsh33/cli-forge-skills/schemas/cli-contract.schema.json",
+  "title": "CLI Forge Command Contract Artifact (02_cli_contract.json)",
+  "description": "Strict machine-validated contract locked before scaffolding any harness code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cli_name",
+    "package_name",
+    "version",
+    "source_surface",
+    "global_flags",
+    "json_envelope",
+    "state_model",
+    "exit_codes",
+    "security_invariants",
+    "commands"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "cli_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,48}$"
+    },
+    "package_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,48}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "source_surface": {
+      "type": "string",
+      "enum": [
+        "source_repo",
+        "headless_binary",
+        "local_ipc",
+        "http_openapi",
+        "accessibility"
+      ]
+    },
+    "global_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "json_flag",
+        "dry_run_flag",
+        "state_file_flag",
+        "timeout_ms_default"
+      ],
+      "properties": {
+        "json_flag": {
+          "type": "string",
+          "const": "--json"
+        },
+        "dry_run_flag": {
+          "type": "string",
+          "const": "--dry-run"
+        },
+        "state_file_flag": {
+          "type": "string",
+          "const": "--state-file"
+        },
+        "timeout_ms_default": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000
+        }
+      }
+    },
+    "json_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stdout_json_only",
+        "required_keys"
+      ],
+      "properties": {
+        "stdout_json_only": {
+          "type": "boolean",
+          "const": true
+        },
+        "required_keys": {
+          "type": "array",
+          "minItems": 5,
+          "contains": {
+            "const": "ok"
+          },
+          "items": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "command",
+              "dry_run",
+              "data",
+              "warnings",
+              "error"
+            ]
+          }
+        }
+      }
+    },
+    "state_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_object_isolated",
+        "allow_module_globals",
+        "supports_repl",
+        "transaction_journal",
+        "rollback_on_destructive"
+      ],
+      "properties": {
+        "context_object_isolated": {
+          "type": "boolean",
+          "const": true
+        },
+        "allow_module_globals": {
+          "type": "boolean",
+          "const": false
+        },
+        "supports_repl": {
+          "type": "boolean"
+        },
+        "transaction_journal": {
+          "type": "boolean"
+        },
+        "rollback_on_destructive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "exit_codes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "success",
+        "usage_error",
+        "backend_error",
+        "permission_error",
+        "timeout_error",
+        "security_violation"
+      ],
+      "properties": {
+        "success": {
+          "type": "integer",
+          "const": 0
+        },
+        "usage_error": {
+          "type": "integer",
+          "const": 2
+        },
+        "backend_error": {
+          "type": "integer",
+          "const": 3
+        },
+        "permission_error": {
+          "type": "integer",
+          "const": 4
+        },
+        "timeout_error": {
+          "type": "integer",
+          "const": 5
+        },
+        "security_violation": {
+          "type": "integer",
+          "const": 6
+        }
+      }
+    },
+    "security_invariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forbid_shell_true",
+        "enforce_defusedxml",
+        "enforce_utf8_io",
+        "enforce_realpath_sandbox",
+        "forbid_pixel_coordinates"
+      ],
+      "properties": {
+        "forbid_shell_true": {
+          "type": "boolean",
+          "const": true
+        },
+        "enforce_defusedxml": {
+          "type": "boolean",
+          "const": true
+        },
+        "enforce_utf8_io": {
+          "type": "boolean",
+          "const": true
+        },
+        "enforce_realpath_sandbox": {
+          "type": "boolean",
+          "const": true
+        },
+        "forbid_pixel_coordinates": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/commandSpec"
+      }
+    }
+  },
+  "$defs": {
+    "commandSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group",
+        "action",
+        "summary",
+        "mutates_state",
+        "destructive",
+        "dry_run_behavior",
+        "options",
+        "backend_binding"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160
+        },
+        "mutates_state": {
+          "type": "boolean"
+        },
+        "destructive": {
+          "type": "boolean"
+        },
+        "dry_run_behavior": {
+          "type": "string",
+          "enum": [
+            "noop_preview",
+            "resolve_only",
+            "validate_only"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "flag",
+              "type",
+              "required"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "flag": {
+                "type": "string",
+                "pattern": "^--[a-z][a-z0-9-]{0,31}$"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "string",
+                  "integer",
+                  "number",
+                  "boolean",
+                  "path",
+                  "json"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "integer",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "backend_binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "surface",
+            "operation"
+          ],
+          "properties": {
+            "surface": {
+              "type": "string",
+              "enum": [
+                "source_repo",
+                "headless_binary",
+                "local_ipc",
+                "http_openapi",
+                "accessibility"
+              ]
+            },
+            "operation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accessibility_binding": {
+              "$ref": "#/$defs/accessibilityBinding"
+            }
+          }
+        }
+      }
+    },
+    "accessibilityBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os_targets",
+        "selector_chain",
+        "action_type",
+        "wait_condition",
+        "timeout_ms",
+        "requires_focus",
+        "modal_guard",
+        "permission_preflight_required"
+      ],
+      "properties": {
+        "os_targets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "windows_uia",
+              "macos_axuielement",
+              "linux_at_spi2"
+            ]
+          }
+        },
+        "selector_chain": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "automation_id"
+                ]
+              },
+              {
+                "required": [
+                  "ax_identifier"
+                ]
+              },
+              {
+                "required": [
+                  "accessible_name"
+                ]
+              }
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "automation_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ax_identifier": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accessible_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "invoke",
+            "set_value",
+            "toggle",
+            "select",
+            "read_value",
+            "focus"
+          ]
+        },
+        "wait_condition": {
+          "type": "string",
+          "enum": [
+            "exists",
+            "enabled",
+            "value_matches",
+            "window_ready"
+          ]
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000
+        },
+        "requires_focus": {
+          "type": "boolean"
+        },
+        "modal_guard": {
+          "type": "boolean",
+          "const": true
+        },
+        "permission_preflight_required": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    }
+  }
+}

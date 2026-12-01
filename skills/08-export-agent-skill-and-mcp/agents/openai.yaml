@@ -1,0 +1,5 @@
+interface:
+  display_name: "Export Agent Skill and MCP"
+  short_description: "Compiles a verified CLI harness into a portable agentskills.io skill plus thin stdio mcp.json."
+policy:
+  allow_implicit_invocation: true

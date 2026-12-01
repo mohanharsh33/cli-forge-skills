@@ -1,0 +1,5 @@
+interface:
+  display_name: "Scaffold Harness Package"
+  short_description: "Generates a PEP 420 UTF-8/Windows-11 safe CLI package from 02_cli_contract.json with zero module globals."
+policy:
+  allow_implicit_invocation: true

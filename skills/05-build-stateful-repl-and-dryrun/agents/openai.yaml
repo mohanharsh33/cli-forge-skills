@@ -1,0 +1,5 @@
+interface:
+  display_name: "Build Stateful REPL and Dry-Run"
+  short_description: "Adds Context-scoped REPL, undo/redo transaction journal, rollback snapshots, and modal guards."
+policy:
+  allow_implicit_invocation: true

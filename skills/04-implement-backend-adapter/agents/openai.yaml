@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Backend Adapter"
+  short_description: "Wires authentic real-backend bridges (Surfaces 1-4) or semantic OS Accessibility adapters (Surface 5)."
+policy:
+  allow_implicit_invocation: true

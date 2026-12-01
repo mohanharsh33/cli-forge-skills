@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.1.0",
+  "repo": "cli-forge-skills",
+  "maintainer": "Harsh Mohan (mohanharsh33)",
+  "license": "MIT",
+  "spec": "agentskills.io",
+  "surfaces": [
+    "source_repo",
+    "headless_binary",
+    "local_ipc",
+    "http_openapi",
+    "accessibility"
+  ],
+  "schemas": [
+    "schemas/surface-map.schema.json",
+    "schemas/cli-contract.schema.json",
+    "schemas/audit-report.schema.json"
+  ],
+  "packs": [
+    {
+      "id": "pack-core",
+      "name": "CLI Forge 5-Surface Pipeline",
+      "skills": [
+        {
+          "name": "00-orchestrate-cli-forge",
+          "path": "skills/00-orchestrate-cli-forge",
+          "stage": "00-orchestrate",
+          "has_script": false,
+          "has_schema": false,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "01-probe-software-surface",
+          "path": "skills/01-probe-software-surface",
+          "stage": "01-discover",
+          "has_script": true,
+          "has_schema": true,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "02-design-command-contract",
+          "path": "skills/02-design-command-contract",
+          "stage": "02-design",
+          "has_script": true,
+          "has_schema": true,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "03-scaffold-harness-package",
+          "path": "skills/03-scaffold-harness-package",
+          "stage": "03-scaffold",
+          "has_script": true,
+          "has_schema": false,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "04-implement-backend-adapter",
+          "path": "skills/04-implement-backend-adapter",
+          "stage": "04-integrate",
+          "has_script": false,
+          "has_schema": false,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "05-build-stateful-repl-and-dryrun",
+          "path": "skills/05-build-stateful-repl-and-dryrun",
+          "stage": "05-state",
+          "has_script": false,
+          "has_schema": false,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "06-generate-contract-tests",
+          "path": "skills/06-generate-contract-tests",
+          "stage": "06-verify",
+          "has_script": true,
+          "has_schema": false,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "07-audit-cli-security-and-portability",
+          "path": "skills/07-audit-cli-security-and-portability",
+          "stage": "07-audit",
+          "has_script": true,
+          "has_schema": true,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "08-export-agent-skill-and-mcp",
+          "path": "skills/08-export-agent-skill-and-mcp",
+          "stage": "08-export",
+          "has_script": true,
+          "has_schema": false,
+          "has_openai_yaml": true
+        },
+        {
+          "name": "09-refine-failing-harness",
+          "path": "skills/09-refine-failing-harness",
+          "stage": "09-refine",
+          "has_script": false,
+          "has_schema": false,
+          "has_openai_yaml": true
+        }
+      ]
+    }
+  ]
+}

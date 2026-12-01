@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Command Contract"
+  short_description: "Locks noun-verb CLI grammar, JSON envelopes, Context state, and Surface 5 selectors into 02_cli_contract.json."
+policy:
+  allow_implicit_invocation: true

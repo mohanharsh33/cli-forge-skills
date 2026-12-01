@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orchestrate CLI Forge"
+  short_description: "Routes any software target through the 5-surface CLI Forge pipeline with fail-closed gates."
+policy:
+  allow_implicit_invocation: true

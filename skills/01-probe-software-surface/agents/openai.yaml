@@ -1,0 +1,5 @@
+interface:
+  display_name: "Probe Software Surface"
+  short_description: "Probes software targets across 5 surfaces (source, binary, IPC, OpenAPI, OS Accessibility) into 01_surface_map.json."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Audit CLI Security and Portability"
+  short_description: "AST-audits forged CLIs for shell=True, raw XML, path traversal, globals, UTF-8, and pixel-click violations."
+policy:
+  allow_implicit_invocation: true

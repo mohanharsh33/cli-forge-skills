@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mohanharsh33/cli-forge-skills/schemas/surface-map.schema.json",
+  "title": "CLI Forge Surface Map Artifact (01_surface_map.json)",
+  "description": "Deterministic output of 01-probe-software-surface after probing the 5-Surface Priority Ladder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "target",
+    "probe_ladder",
+    "selected_surface",
+    "capabilities"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "slug",
+        "input_type",
+        "location",
+        "host_os"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,48}$"
+        },
+        "version": {
+          "type": "string",
+          "default": "unknown"
+        },
+        "input_type": {
+          "type": "string",
+          "enum": [
+            "repo_path",
+            "repo_url",
+            "binary_path",
+            "ipc_endpoint",
+            "openapi_url",
+            "desktop_process"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host_os": {
+          "type": "string",
+          "enum": [
+            "windows",
+            "macos",
+            "linux"
+          ]
+        }
+      }
+    },
+    "probe_ladder": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "priority",
+          "surface",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "source_repo",
+              "headless_binary",
+              "local_ipc",
+              "http_openapi",
+              "accessibility"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable",
+              "skipped",
+              "permission_denied"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "probe_command": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "selected_surface": {
+      "type": "string",
+      "enum": [
+        "source_repo",
+        "headless_binary",
+        "local_ipc",
+        "http_openapi",
+        "accessibility"
+      ]
+    },
+    "fallback_reason": {
+      "type": "string",
+      "minLength": 15
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domain_group",
+          "action_name",
+          "summary",
+          "mutates_state",
+          "source_ref"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+          },
+          "domain_group": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,31}$"
+          },
+          "action_name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,31}$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "mutates_state": {
+            "type": "boolean"
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "type",
+                "required"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "string",
+                    "integer",
+                    "number",
+                    "boolean",
+                    "path",
+                    "json"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "accessibility_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bridge",
+        "process_name",
+        "window_title",
+        "permission_preflight",
+        "max_depth",
+        "control_nodes"
+      ],
+      "properties": {
+        "bridge": {
+          "type": "string",
+          "enum": [
+            "windows_uia",
+            "macos_axuielement",
+            "linux_at_spi2"
+          ]
+        },
+        "process_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permission_preflight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "granted",
+            "check_method"
+          ],
+          "properties": {
+            "granted": {
+              "type": "boolean"
+            },
+            "check_method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "remediation": {
+              "type": "string"
+            }
+          }
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "control_nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/semanticControlNode"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "selected_surface": {
+            "const": "accessibility"
+          }
+        },
+        "required": [
+          "selected_surface"
+        ]
+      },
+      "then": {
+        "required": [
+          "fallback_reason",
+          "accessibility_snapshot"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "semanticControlNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "role",
+        "enabled",
+        "supported_patterns"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "parent_node_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "automation_id": {
+          "type": "string"
+        },
+        "ax_identifier": {
+          "type": "string"
+        },
+        "accessible_name": {
+          "type": "string"
+        },
+        "class_name": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "supported_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "invoke",
+              "value",
+              "toggle",
+              "selection",
+              "expand_collapse",
+              "text",
+              "window"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

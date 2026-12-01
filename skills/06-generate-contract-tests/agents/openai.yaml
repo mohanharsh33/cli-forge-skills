@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Contract Tests"
+  short_description: "Builds and runs contract tests verifying --json stdout purity, exit codes, and real backend outputs."
+policy:
+  allow_implicit_invocation: true
